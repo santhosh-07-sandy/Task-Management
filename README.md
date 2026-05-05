@@ -1,290 +1,250 @@
-# TaskFlow — Employee Task Management Dashboard
-
 <div align="center">
 
-![TaskFlow Banner](https://img.shields.io/badge/TaskFlow-Employee%20Task%20Dashboard-6366f1?style=for-the-badge&logo=checkmarx&logoColor=white)
+# 📋 TaskFlow — Employee Task Management Dashboard
 
-[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
-[![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
-[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
-[![Chart.js](https://img.shields.io/badge/Chart.js-FF6384?style=flat-square&logo=chartdotjs&logoColor=white)](https://www.chartjs.org/)
-[![No Dependencies](https://img.shields.io/badge/Dependencies-Zero%20Install-10b981?style=flat-square)](#)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
+<br/>
 
-**A fully-featured, zero-dependency employee task management dashboard built with vanilla HTML, CSS, and JavaScript.**
+![TaskFlow](https://img.shields.io/badge/TaskFlow-Task%20Dashboard-6366f1?style=for-the-badge&logoColor=white)
+&nbsp;
+![Status](https://img.shields.io/badge/Status-Live-10b981?style=for-the-badge)
+&nbsp;
+![License](https://img.shields.io/badge/License-MIT-f59e0b?style=for-the-badge)
 
-[Features](#-features) · [Screenshots](#-screenshots) · [Getting Started](#-getting-started) · [Usage Guide](#-usage-guide) · [Project Structure](#-project-structure) · [Tech Stack](#-tech-stack)
+<br/>
+
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white)
+&nbsp;
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white)
+&nbsp;
+![JavaScript](https://img.shields.io/badge/JavaScript-ES2020-F7DF1E?style=flat&logo=javascript&logoColor=black)
+&nbsp;
+![Chart.js](https://img.shields.io/badge/Chart.js-v4.4.3-FF6384?style=flat&logo=chart.js&logoColor=white)
+&nbsp;
+![No Install](https://img.shields.io/badge/Install-Zero-10b981?style=flat)
+
+<br/>
+
+**A premium, dark-mode employee task management dashboard — no backend, no install, just open and go.**
+
+<br/>
+
+[✨ Features](#-features) &nbsp;·&nbsp; [🚀 Getting Started](#-getting-started) &nbsp;·&nbsp; [📖 Usage](#-usage-guide) &nbsp;·&nbsp; [📁 Project Structure](#-project-structure) &nbsp;·&nbsp; [🤝 Contributing](#-contributing)
+
+<br/>
 
 </div>
 
 ---
 
-## 📋 Table of Contents
-
-- [Overview](#-overview)
-- [Features](#-features)
-- [Screenshots](#-screenshots)
-- [Getting Started](#-getting-started)
-- [Usage Guide](#-usage-guide)
-- [Project Structure](#-project-structure)
-- [Tech Stack](#-tech-stack)
-- [Data Persistence](#-data-persistence)
-- [Keyboard Shortcuts](#-keyboard-shortcuts)
-- [Browser Support](#-browser-support)
-- [Contributing](#-contributing)
-- [License](#-license)
-
----
-
 ## 🌟 Overview
 
-**TaskFlow** is a premium, dark-mode employee task management dashboard that helps teams track work assignments, monitor progress, and visualize productivity — all without a backend, server, or installation.
+**TaskFlow** is a fully-featured employee task management dashboard built with **pure HTML, CSS, and JavaScript** — no frameworks, no npm, no build step.
 
-It runs entirely in the browser using the browser's built-in **LocalStorage API**, making it instantly portable: just open `index.html` and start managing your team.
+It uses the browser's built-in **LocalStorage API** so all your data persists automatically across sessions. Just open `index.html` in any modern browser and you're ready to manage your team.
 
-> 💡 Pre-loaded with **12 demo tasks** and **5 sample employees** so you can explore all features immediately.
+> 💡 Comes pre-loaded with **5 demo employees** and **12 sample tasks** so you can explore every feature immediately.
 
 ---
 
 ## ✨ Features
 
+<table>
+<tr>
+<td width="50%">
+
 ### 👥 Employee Management
-- Add employees with **name**, **role**, **department**, and **email**
-- Edit or delete employees at any time
-- Per-employee stats card showing **Total / Pending / Active / Done** task counts
-- Visual **completion progress bar** per employee
-- Department badge (Engineering, Design, Marketing, HR, Finance, Operations)
+- Add employees with name, role, department & email
+- Edit or delete employees anytime
+- Per-employee stats: Total / Pending / Active / Done
+- Visual completion progress bar on each card
+- Department badge labels
+
+</td>
+<td width="50%">
 
 ### 📋 Task Management
 - Assign tasks to any employee
-- Set **task name**, **description**, **priority**, **status**, and **due date**
-- **One-click status cycling** — click any status badge to advance it
-- Overdue tasks are highlighted with a ⚠ warning indicator
-- Full **edit and delete** support for every task
+- Set name, description, priority, status & due date
+- One-click status cycling (click any badge)
+- Overdue tasks highlighted with ⚠ alert
+- Full edit & delete support
 
-### 📊 Status Tracking
-| Status | Meaning |
-|--------|---------|
-| 🟡 **Pending** | Task has been assigned but not started |
-| 🔵 **Working** | Task is actively being worked on |
-| 🟢 **Completed** | Task has been finished |
+</td>
+</tr>
+<tr>
+<td width="50%">
 
-### 🎛 Dashboard Summary
-- Live animated counters for **Total**, **Pending**, **In Progress**, and **Completed** tasks
-- **Completion percentage** badge updated in real time
-- **Recent tasks** table showing the 5 most recently created tasks
+### 📊 Dashboard Summary
+- Live animated stat counters
+- Completion percentage badge
+- Recent 5 tasks quick-view table
+- Interactive Chart.js visualisations
+
+</td>
+<td width="50%">
 
 ### 🔍 Filtering & Search
-- Filter tasks by **Employee Name**
-- Filter tasks by **Status** (Pending / Working / Completed)
-- Filter tasks by **Priority** (High / Medium / Low)
-- Free-text **search** across task name and description
-- **Clear All** button to reset all filters instantly
+- Filter by Employee, Status, or Priority
+- Free-text search across task name & description
+- One-click **Clear All** filters
+- Instant results — no page reload
 
-### 📈 Analytics (Bonus — Chart.js)
-Four interactive charts powered by Chart.js v4:
-
-| Chart | Type | Description |
-|-------|------|-------------|
-| Status Distribution | Doughnut | Visual split of Pending / Working / Completed |
-| Priority Breakdown | Bar | Count of High / Medium / Low priority tasks |
-| Employee Performance | Horizontal Bar | Total vs. Completed tasks per employee |
-| Completion Rate | Polar Area | Percentage completion rate per employee |
-
-### 💾 LocalStorage Persistence
-- All employee and task data is saved automatically
-- Data survives page refreshes, tab closes, and browser restarts
-- No account, login, or internet connection required
-
-### 🎨 Premium UI/UX
-- Deep dark-mode design with indigo/violet accent colors
-- Smooth entry animations and hover micro-interactions
-- Animated number counters on the dashboard
-- Toast notification system for all CRUD actions
-- Responsive sidebar with hamburger menu (mobile-friendly)
-- XSS-safe rendering on all user inputs
+</td>
+</tr>
+</table>
 
 ---
 
-## 🖼 Screenshots
+## 📊 Task Status System
 
-### Dashboard Overview
-> Live summary cards, status doughnut chart, and stacked bar chart showing tasks per employee.
+| Badge | Status | Meaning |
+|-------|--------|---------|
+| 🟡 **Pending** | Not started | Task assigned, awaiting action |
+| 🔵 **Working** | In progress | Actively being worked on |
+| 🟢 **Completed** | Done | Task finished successfully |
 
-```
-┌─────────────────────────────────────────────────────────────────┐
-│  TaskFlow                              🕐 Mon, May 5   + New Task│
-├──────────┬──────────────────────────────────────────────────────┤
-│          │  [12 Total]  [5 Pending]  [4 Working]  [3 Completed] │
-│ Dashboard│                                                        │
-│ Employees│  [Status Donut Chart]   [Tasks per Employee Bar]      │
-│ Tasks    │                                                        │
-│ Analytics│  Recent Tasks Table                                    │
-│          │  #  Task Name       Assigned To  Priority  Status  Due│
-│ [TF]     │  1  Design Mock...  Cara Singh   🔴 High   🟢 Done    │
-│ Admin    │  2  REST API...     Bob Martinez 🔴 High   🔵 Work    │
-└──────────┴──────────────────────────────────────────────────────┘
-```
+> **Tip:** Click any status badge in the Tasks table to cycle it instantly → `Pending → Working → Completed`
 
-### Employees Section
-> Grid of employee cards with stats and action buttons.
+---
 
-### Tasks Section
-> Full filterable/searchable tasks table with color-coded priority and status badges.
+## 📈 Analytics Charts
 
-### Analytics Section
-> Four Chart.js visualizations for team performance insights.
+Four live Chart.js charts on the Analytics page:
+
+| Chart | Type | What it Shows |
+|-------|------|--------------|
+| Status Distribution | 🍩 Doughnut | Split of Pending / Working / Completed |
+| Priority Breakdown | 📊 Bar | Count of High / Medium / Low tasks |
+| Employee Performance | 📉 Horizontal Bar | Total vs. Completed per employee |
+| Completion Rate | 🎯 Polar Area | % completion rate per employee |
 
 ---
 
 ## 🚀 Getting Started
 
 ### Prerequisites
-- Any modern web browser (Chrome, Firefox, Edge, Safari)
-- No Node.js, no npm, no build step — **zero installation required**
+- Any modern browser (Chrome, Firefox, Edge, Safari)
+- **No Node.js, no npm, no installation needed**
 
-### Installation
+### Quick Start
 
-**Option 1 — Direct Open**
-```bash
-# Simply double-click index.html, or right-click → Open With → Browser
+**Option 1 — Direct Open (Simplest)**
+```
+Double-click index.html  →  Opens in your default browser
 ```
 
 **Option 2 — Clone & Open**
 ```bash
-git clone https://github.com/your-username/taskflow-dashboard.git
-cd taskflow-dashboard
-
-# Open in browser
-start index.html        # Windows
-open index.html         # macOS
-xdg-open index.html     # Linux
+git clone https://github.com/santhosh-07-sandy/Task-Management.git
+cd Task-Management
+```
+Then open `index.html` in your browser:
+```bash
+start index.html      # Windows
+open index.html       # macOS
+xdg-open index.html   # Linux
 ```
 
-**Option 3 — Local Dev Server (optional)**
-
-If you want live reload during development:
+**Option 3 — Local Dev Server** *(recommended for development)*
 ```bash
-# Using Python
+# Python
 python -m http.server 8080
 
-# Using Node.js (npx)
+# Node.js
 npx serve .
 
-# Using VS Code
-# Install "Live Server" extension → Right-click index.html → "Open with Live Server"
+# VS Code → Install "Live Server" → Right-click index.html → Open with Live Server
 ```
+Then visit: **http://localhost:8080**
 
-Then visit: `http://localhost:8080`
-
-> ⚠️ **Note:** Some browsers restrict `localStorage` access when opening `file://` URLs directly. If you encounter issues, use Option 3 (local dev server) or use Google Chrome which handles this correctly.
+> ⚠️ If `localStorage` doesn't work when opening via `file://`, use Option 3 or Chrome browser.
 
 ---
 
 ## 📖 Usage Guide
 
-### Adding an Employee
-1. Click **"Employees"** in the sidebar
-2. Click the **"+ Add Employee"** button
-3. Fill in: Full Name, Role/Position, Department, Email (optional)
-4. Click **"Add Employee"** — the card appears instantly
+### ➕ Add an Employee
+1. Click **Employees** in the sidebar
+2. Click **+ Add Employee**
+3. Enter Full Name, Role, Department, Email
+4. Click **Add Employee**
 
-### Assigning a Task
-1. Click **"+ New Task"** in the top bar (or go to Tasks → Assign Task)
-2. Fill in the task details:
-   - **Task Name** — brief title
-   - **Description** — optional context
-   - **Assign To** — select an employee from the dropdown
-   - **Priority** — High / Medium / Low
-   - **Status** — Pending / Working / Completed
-   - **Due Date** — defaults to 7 days from today
-3. Click **"Assign Task"**
+### 📌 Assign a Task
+1. Click **+ New Task** in the top bar
+2. Fill in Task Name, Description, Employee, Priority, Status, Due Date
+3. Click **Assign Task**
 
-### Updating Task Status
-**Method 1 — Quick Cycle:** Click any status badge in the Tasks table to cycle it forward:
-> `Pending → Working → Completed → Pending`
+### 🔄 Update Task Status
+- **Quick:** Click the status badge in the table to cycle it forward
+- **Full edit:** Click the ✏️ icon → update Status → Save
 
-**Method 2 — Edit Modal:** Click the ✏️ edit icon → change the Status dropdown → Save
+### 🔍 Filter Tasks
+Use the filter bar on the **Tasks** page:
+- Select an employee, status, or priority from the dropdowns
+- Type in the search box for keyword search
+- Click **Clear** to reset all filters
 
-### Filtering Tasks
-Use the filter bar at the top of the Tasks section:
-- **Filter by Employee** — shows only that employee's tasks
-- **Filter by Status** — shows only tasks with the chosen status
-- **Filter by Priority** — shows only High / Medium / Low tasks
-- **Search** — type any keyword to search task names and descriptions
-- **Clear** — resets all filters at once
-
-### Deleting Data
-- Click the 🗑️ delete icon on any task row or employee card
-- A confirmation modal appears before deletion
-- Deleting an employee also removes all their tasks
+### 🗑️ Delete Records
+- Click the 🗑️ icon on any task or employee card
+- Confirm in the popup dialog
+- *Deleting an employee removes all their tasks*
 
 ---
 
 ## 📁 Project Structure
 
 ```
-Task Management/
-│
-├── index.html        # App shell — HTML structure, sidebar, sections, modals
-├── style.css         # Complete design system — tokens, layout, components
-├── app.js            # All application logic
-└── README.md         # This file
+Task-Management/
+├── index.html      ← App shell: sidebar, sections, modals, chart canvas
+├── style.css       ← Design system: dark theme, layout, components, animations
+├── app.js          ← All logic: CRUD, charts, LocalStorage, filters, demo data
+└── README.md       ← This file
 ```
 
-### `index.html`
-- Sidebar navigation (Dashboard / Employees / Tasks / Analytics)
-- 4 content sections (shown/hidden by JS)
-- Employee modal, Task modal, Confirm Delete modal
-- Toast notification container
-- Chart.js CDN script tag
+### `app.js` — Module Breakdown
 
-### `style.css`
-- CSS custom properties (design tokens) for colors, spacing, and shadows
-- Dark-mode component styles: stat cards, tables, charts, modals, badges
-- Responsive breakpoints at 1200px, 900px, and 600px
-- Micro-animation keyframes (fadeUp, slideInRight, pulseShadow)
-
-### `app.js`
-| Section | Responsibility |
-|---------|---------------|
-| Data Layer | `getData / setData` — LocalStorage read/write |
-| Utilities | `uid`, `initials`, `formatDate`, `isOverdue`, `escHtml` |
-| Navigation | `showSection` — section switching + page title updates |
-| Modals | `openModal / closeModal` — backdrop + focus management |
-| Employee CRUD | `saveEmployee`, `deleteEmployee`, `renderEmployeeGrid` |
-| Task CRUD | `saveTask`, `deleteTask`, `cycleStatus`, `renderTasksTable` |
-| Filters | `getFilteredTasks`, `clearFilters` |
-| Dashboard | `refreshDashboard`, `animateCounter` |
-| Charts | `renderDashboardCharts`, `renderAnalyticsCharts` |
-| Demo Data | `seedDemoData` — pre-loads 5 employees + 12 tasks on first visit |
+| Function Group | Key Functions |
+|----------------|--------------|
+| **Data Layer** | `getData()`, `setData()`, `saveAll()` |
+| **Utilities** | `uid()`, `initials()`, `formatDate()`, `isOverdue()`, `escHtml()` |
+| **Navigation** | `showSection()`, `toggleSidebar()` |
+| **Modals** | `openModal()`, `closeModal()` |
+| **Employees** | `saveEmployee()`, `deleteEmployee()`, `renderEmployeeGrid()` |
+| **Tasks** | `saveTask()`, `deleteTask()`, `cycleStatus()`, `renderTasksTable()` |
+| **Filters** | `getFilteredTasks()`, `clearFilters()` |
+| **Dashboard** | `refreshDashboard()`, `animateCounter()` |
+| **Charts** | `renderDashboardCharts()`, `renderAnalyticsCharts()` |
+| **Demo Data** | `seedDemoData()` — runs once on first visit |
 
 ---
 
-## 🛠 Tech Stack
+## 🛠️ Tech Stack
 
-| Technology | Version | Purpose |
-|------------|---------|---------|
-| **HTML5** | — | Semantic app structure, ARIA attributes |
-| **CSS3** | — | Custom properties, Grid, Flexbox, animations |
-| **Vanilla JavaScript** | ES2020+ | All logic, DOM manipulation, LocalStorage |
-| **[Chart.js](https://www.chartjs.org/)** | v4.4.3 (CDN) | Interactive, animated charts |
-| **[Google Fonts — Inter](https://fonts.google.com/specimen/Inter)** | — | Crisp modern typography |
+| Technology | Version | Role |
+|------------|---------|------|
+| HTML5 | — | Semantic structure, ARIA accessibility |
+| CSS3 | — | Grid, Flexbox, custom properties, animations |
+| JavaScript | ES2020+ | All logic, DOM, LocalStorage |
+| [Chart.js](https://www.chartjs.org/) | v4.4.3 | 4 interactive animated charts (CDN) |
+| [Google Fonts – Inter](https://fonts.google.com/specimen/Inter) | — | Modern typography |
 
-No frameworks. No build tools. No package managers. Pure web platform.
+**Zero frameworks. Zero build tools. Zero package managers.**
 
 ---
 
-## 💾 Data Persistence
+## 💾 Data Storage
 
-TaskFlow uses the browser's **Web Storage API (`localStorage`)** to persist all data.
+All data is stored in `localStorage` under two keys:
 
-| Key | Contents |
-|-----|---------|
-| `taskflow_employees` | JSON array of employee objects |
-| `taskflow_tasks` | JSON array of task objects |
+| Key | Data |
+|-----|------|
+| `taskflow_employees` | Array of employee objects |
+| `taskflow_tasks` | Array of task objects |
 
-### Employee Object Schema
+<details>
+<summary><strong>📐 Data Schemas (click to expand)</strong></summary>
+
+**Employee**
 ```json
 {
   "id":        "lr3xk9abc",
@@ -296,7 +256,7 @@ TaskFlow uses the browser's **Web Storage API (`localStorage`)** to persist all 
 }
 ```
 
-### Task Object Schema
+**Task**
 ```json
 {
   "id":         "m7yz2defg",
@@ -310,130 +270,86 @@ TaskFlow uses the browser's **Web Storage API (`localStorage`)** to persist all 
 }
 ```
 
-> **To reset all data:** Open browser DevTools → Application tab → Local Storage → delete the two `taskflow_*` keys, then refresh the page.
+</details>
+
+> **Reset all data:** DevTools → Application → Local Storage → delete `taskflow_employees` and `taskflow_tasks` → refresh.
 
 ---
 
-## ⌨️ Keyboard Shortcuts
+## 🔧 Customisation
 
-| Key | Action |
-|-----|--------|
-| `Esc` | Close any open modal |
+### Change Accent Color
+Edit `style.css` root variables:
+```css
+:root {
+  --accent:    #6366f1;  /* indigo — change to any color */
+  --completed: #10b981;  /* green */
+  --working:   #3b82f6;  /* blue */
+  --pending:   #f59e0b;  /* amber */
+}
+```
+
+### Start with a Blank Slate
+Comment out the seed call in `app.js`:
+```js
+// seedDemoData();
+```
+
+### Add a Department
+In `index.html` → `<select id="empDept">`:
+```html
+<option value="Legal">Legal</option>
+```
 
 ---
 
 ## 🌐 Browser Support
 
-| Browser | Support |
-|---------|---------|
-| Chrome 90+ | ✅ Full |
-| Firefox 88+ | ✅ Full |
-| Edge 90+ | ✅ Full |
-| Safari 14+ | ✅ Full |
-| Opera 76+ | ✅ Full |
-| IE 11 | ❌ Not supported |
-
----
-
-## 🔧 Customization
-
-### Change the Color Scheme
-Edit the CSS variables at the top of `style.css`:
-```css
-:root {
-  --accent:     #6366f1;  /* Primary accent (indigo) */
-  --completed:  #10b981;  /* Green for completed status */
-  --working:    #3b82f6;  /* Blue for in-progress */
-  --pending:    #f59e0b;  /* Amber for pending */
-  --bg-base:    #0d0f1a;  /* Darkest background */
-}
-```
-
-### Add a New Department
-In `index.html`, find the `<select id="empDept">` element and add an `<option>`:
-```html
-<option value="Legal">Legal</option>
-```
-
-### Add a New Priority Level
-1. Add the option in `index.html` (`taskPriority` and `filterPriority` selects)
-2. Add a CSS badge class in `style.css`:
-   ```css
-   .badge-critical { color: #ff0066; background: rgba(255,0,102,0.12); }
-   ```
-3. Handle it in `app.js` `renderTasksTable()` function
-
-### Disable Demo Data
-To start with a blank slate, remove or comment out this line in `app.js`:
-```js
-// seedDemoData();
-```
+| Browser | Version | Support |
+|---------|---------|---------|
+| Chrome | 90+ | ✅ Full |
+| Firefox | 88+ | ✅ Full |
+| Edge | 90+ | ✅ Full |
+| Safari | 14+ | ✅ Full |
+| Opera | 76+ | ✅ Full |
+| IE 11 | — | ❌ Not supported |
 
 ---
 
 ## 🤝 Contributing
 
-Contributions are welcome! Here's how to get started:
+Contributions, issues, and feature requests are welcome!
 
-1. **Fork** the repository
-2. **Create** your feature branch:
-   ```bash
-   git checkout -b feature/your-feature-name
-   ```
-3. **Commit** your changes:
-   ```bash
-   git commit -m "feat: add your feature description"
-   ```
-4. **Push** to your branch:
-   ```bash
-   git push origin feature/your-feature-name
-   ```
-5. Open a **Pull Request**
+1. Fork the repo
+2. Create your branch: `git checkout -b feature/amazing-feature`
+3. Commit your changes: `git commit -m 'feat: add amazing feature'`
+4. Push: `git push origin feature/amazing-feature`
+5. Open a Pull Request
 
-### Ideas for Contribution
+### 💡 Contribution Ideas
 - [ ] Export tasks to CSV / PDF
-- [ ] Drag-and-drop Kanban board view
-- [ ] Task comments / notes system
-- [ ] Email notifications (using EmailJS)
-- [ ] Dark / Light theme toggle
-- [ ] Task tags / labels
-- [ ] Import/export full data as JSON backup
-- [ ] Deadline reminder alerts
+- [ ] Kanban drag-and-drop board view
+- [ ] Task comments & activity log
+- [ ] Light / Dark theme toggle
+- [ ] JSON import/export for data backup
+- [ ] Deadline reminder browser notifications
+- [ ] Task tags & colour labels
+- [ ] Email notifications via EmailJS
 
 ---
 
 ## 📄 License
 
-This project is licensed under the **MIT License**.
-
-```
-MIT License
-
-Copyright (c) 2026
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
-```
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
 
 ---
 
 <div align="center">
 
-Built with ❤️ using pure HTML, CSS, and JavaScript.
+Made with ❤️ using pure **HTML · CSS · JavaScript**
 
-**[⬆ Back to Top](#taskflow--employee-task-management-dashboard)**
+⭐ Star this repo if you found it useful!
+
+**[⬆ Back to Top](#-taskflow--employee-task-management-dashboard)**
 
 </div>
-#   T a s k - M a n a g e m e n t  
- 
