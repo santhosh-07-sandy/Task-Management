@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Employee Task Management Dashboard — manage employees, assign tasks, and track progress with real-time charts." />
+  <title>TaskFlow — Employee Task Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M9 11l3 3L22 4"/>
+          <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>
+        </svg>
+      </div>
+      <span class="logo-text">TaskFlow</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-section="dashboard" id="nav-dashboard" onclick="showSection('dashboard', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+          <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+        </svg>
+        Dashboard
+      </a>
+      <a href="#" class="nav-item" data-section="employees" id="nav-employees" onclick="showSection('employees', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 00-3-3.87"/>
+          <path d="M16 3.13a4 4 0 010 7.75"/>
+        </svg>
+        Employees
+      </a>
+      <a href="#" class="nav-item" data-section="tasks" id="nav-tasks" onclick="showSection('tasks', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>
+        </svg>
+        Tasks
+      </a>
+      <a href="#" class="nav-item" data-section="analytics" id="nav-analytics" onclick="showSection('analytics', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="20" x2="18" y2="10"/>
+          <line x1="12" y1="20" x2="12" y2="4"/>
+          <line x1="6" y1="20" x2="6" y2="14"/>
+        </svg>
+        Analytics
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="user-avatar">TF</div>
+        <div class="user-info">
+          <span class="user-name">Admin</span>
+          <span class="user-role">Manager</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <div class="main-wrapper">
+
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="hamburger" id="hamburgerBtn" onclick="toggleSidebar()" aria-label="Toggle sidebar">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="topbar-title" id="pageTitle">Dashboard Overview</div>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-datetime" id="topbarClock"></div>
+        <button class="btn-primary pulse-btn" onclick="openModal('task')" id="addTaskTopBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16">
+            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+          New Task
+        </button>
+      </div>
+    </header>
+
+    <!-- ======= DASHBOARD SECTION ======= -->
+    <section class="content-section active" id="section-dashboard">
+      <!-- Summary Cards -->
+      <div class="stats-grid">
+        <div class="stat-card stat-total" id="statTotal">
+          <div class="stat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+            </svg>
+          </div>
+          <div class="stat-data">
+            <span class="stat-value" id="totalTasks">0</span>
+            <span class="stat-label">Total Tasks</span>
+          </div>
+          <div class="stat-trend" id="trendTotal"></div>
+        </div>
+
+        <div class="stat-card stat-pending" id="statPending">
+          <div class="stat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <div class="stat-data">
+            <span class="stat-value" id="pendingTasks">0</span>
+            <span class="stat-label">Pending</span>
+          </div>
+        </div>
+
+        <div class="stat-card stat-working" id="statWorking">
+          <div class="stat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+            </svg>
+          </div>
+          <div class="stat-data">
+            <span class="stat-value" id="workingTasks">0</span>
+            <span class="stat-label">In Progress</span>
+          </div>
+        </div>
+
+        <div class="stat-card stat-completed" id="statCompleted">
+          <div class="stat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+          </div>
+          <div class="stat-data">
+            <span class="stat-value" id="completedTasks">0</span>
+            <span class="stat-label">Completed</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Charts Row -->
+      <div class="charts-row">
+        <div class="chart-card" id="dashDonutCard">
+          <div class="chart-header">
+            <h3>Task Status Overview</h3>
+            <span class="chart-badge" id="completionBadge">0% done</span>
+          </div>
+          <div class="chart-body">
+            <canvas id="dashDonutChart" width="260" height="260"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card wide-chart" id="dashBarCard">
+          <div class="chart-header">
+            <h3>Tasks per Employee</h3>
+          </div>
+          <div class="chart-body">
+            <canvas id="dashBarChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Tasks -->
+      <div class="table-card">
+        <div class="table-header">
+          <h3>Recent Tasks</h3>
+          <a href="#" class="view-all-link" onclick="showSection('tasks', document.getElementById('nav-tasks'))">View All →</a>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table" id="recentTasksTable">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Task</th>
+                <th>Assigned To</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th>Due Date</th>
+              </tr>
+            </thead>
+            <tbody id="recentTasksBody"></tbody>
+          </table>
+        </div>
+        <div class="empty-state" id="recentEmpty">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+          </svg>
+          <p>No tasks yet. Add your first task!</p>
+          <button class="btn-primary" onclick="openModal('task')">Add Task</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= EMPLOYEES SECTION ======= -->
+    <section class="content-section" id="section-employees">
+      <div class="section-topbar">
+        <h2 class="section-heading">Manage Employees</h2>
+        <button class="btn-primary" onclick="openModal('employee')" id="addEmployeeBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16">
+            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+          Add Employee
+        </button>
+      </div>
+
+      <div class="employee-grid" id="employeeGrid">
+        <!-- Cards injected by JS -->
+      </div>
+      <div class="empty-state" id="employeeEmpty">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+        </svg>
+        <p>No employees added yet.</p>
+        <button class="btn-primary" onclick="openModal('employee')">Add Employee</button>
+      </div>
+    </section>
+
+    <!-- ======= TASKS SECTION ======= -->
+    <section class="content-section" id="section-tasks">
+      <div class="section-topbar">
+        <h2 class="section-heading">All Tasks</h2>
+        <button class="btn-primary" onclick="openModal('task')" id="addTaskBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16">
+            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+          Assign Task
+        </button>
+      </div>
+
+      <!-- Filters -->
+      <div class="filter-bar">
+        <div class="filter-group">
+          <label for="filterEmployee">Filter by Employee</label>
+          <select id="filterEmployee" onchange="renderTasksTable()">
+            <option value="">All Employees</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="filterStatus">Filter by Status</label>
+          <select id="filterStatus" onchange="renderTasksTable()">
+            <option value="">All Statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="Working">Working</option>
+            <option value="Completed">Completed</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="filterPriority">Filter by Priority</label>
+          <select id="filterPriority" onchange="renderTasksTable()">
+            <option value="">All Priorities</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+          </select>
+        </div>
+        <div class="filter-group search-group">
+          <label for="searchTask">Search</label>
+          <input type="text" id="searchTask" placeholder="Search tasks..." oninput="renderTasksTable()" />
+        </div>
+        <button class="btn-ghost" onclick="clearFilters()" id="clearFiltersBtn">Clear</button>
+      </div>
+
+      <!-- Tasks Table -->
+      <div class="table-card">
+        <div class="table-scroll">
+          <table class="data-table" id="tasksTable">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Task Name</th>
+                <th>Description</th>
+                <th>Assigned To</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th>Due Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="tasksTableBody"></tbody>
+          </table>
+        </div>
+        <div class="empty-state" id="tasksEmpty">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>
+          </svg>
+          <p>No tasks match your filters.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= ANALYTICS SECTION ======= -->
+    <section class="content-section" id="section-analytics">
+      <div class="section-topbar">
+        <h2 class="section-heading">Analytics & Reports</h2>
+      </div>
+
+      <div class="analytics-grid">
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>Status Distribution</h3>
+          </div>
+          <div class="chart-body">
+            <canvas id="analyticsDoughnut"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>Priority Breakdown</h3>
+          </div>
+          <div class="chart-body">
+            <canvas id="analyticsPriorityBar"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card wide-chart">
+          <div class="chart-header">
+            <h3>Employee Performance</h3>
+          </div>
+          <div class="chart-body">
+            <canvas id="analyticsEmployeeBar"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>Completion Rate by Employee</h3>
+          </div>
+          <div class="chart-body">
+            <canvas id="analyticsCompletionRate"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /main-wrapper -->
+
+  <!-- ===== MODALS ===== -->
+  <div class="modal-backdrop" id="modalBackdrop" onclick="closeModal()"></div>
+
+  <!-- Employee Modal -->
+  <div class="modal" id="employeeModal" role="dialog" aria-modal="true" aria-labelledby="empModalTitle">
+    <div class="modal-header">
+      <h2 id="empModalTitle">Add Employee</h2>
+      <button class="modal-close" onclick="closeModal()" aria-label="Close">✕</button>
+    </div>
+    <form id="employeeForm" onsubmit="saveEmployee(event)">
+      <div class="form-group">
+        <label for="empName">Full Name <span class="required">*</span></label>
+        <input type="text" id="empName" placeholder="e.g. Alice Johnson" required />
+      </div>
+      <div class="form-group">
+        <label for="empRole">Role / Position <span class="required">*</span></label>
+        <input type="text" id="empRole" placeholder="e.g. Frontend Developer" required />
+      </div>
+      <div class="form-group">
+        <label for="empDept">Department</label>
+        <select id="empDept">
+          <option value="Engineering">Engineering</option>
+          <option value="Design">Design</option>
+          <option value="Marketing">Marketing</option>
+          <option value="HR">HR</option>
+          <option value="Finance">Finance</option>
+          <option value="Operations">Operations</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="empEmail">Email</label>
+        <input type="email" id="empEmail" placeholder="alice@company.com" />
+      </div>
+      <input type="hidden" id="empEditId" />
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" onclick="closeModal()">Cancel</button>
+        <button type="submit" class="btn-primary" id="empSubmitBtn">Add Employee</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Task Modal -->
+  <div class="modal" id="taskModal" role="dialog" aria-modal="true" aria-labelledby="taskModalTitle">
+    <div class="modal-header">
+      <h2 id="taskModalTitle">Assign New Task</h2>
+      <button class="modal-close" onclick="closeModal()" aria-label="Close">✕</button>
+    </div>
+    <form id="taskForm" onsubmit="saveTask(event)">
+      <div class="form-group">
+        <label for="taskName">Task Name <span class="required">*</span></label>
+        <input type="text" id="taskName" placeholder="e.g. Design Homepage Mockup" required />
+      </div>
+      <div class="form-group">
+        <label for="taskDesc">Description</label>
+        <textarea id="taskDesc" rows="3" placeholder="Brief description of the task..."></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="taskEmployee">Assign To <span class="required">*</span></label>
+          <select id="taskEmployee" required>
+            <option value="">— Select Employee —</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="taskPriority">Priority</label>
+          <select id="taskPriority">
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+            <option value="Low">Low</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="taskStatus">Status</label>
+          <select id="taskStatus">
+            <option value="Pending">Pending</option>
+            <option value="Working">Working</option>
+            <option value="Completed">Completed</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="taskDue">Due Date</label>
+          <input type="date" id="taskDue" />
+        </div>
+      </div>
+      <input type="hidden" id="taskEditId" />
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" onclick="closeModal()">Cancel</button>
+        <button type="submit" class="btn-primary" id="taskSubmitBtn">Assign Task</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Confirm Delete Modal -->
+  <div class="modal modal-sm" id="confirmModal" role="dialog" aria-modal="true">
+    <div class="modal-header">
+      <h2>Confirm Delete</h2>
+      <button class="modal-close" onclick="closeModal()" aria-label="Close">✕</button>
+    </div>
+    <p class="confirm-msg" id="confirmMsg">Are you sure you want to delete this item?</p>
+    <div class="modal-actions">
+      <button class="btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn-danger" id="confirmDeleteBtn">Delete</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
